@@ -629,7 +629,7 @@ def check_password():
                 "存取密碼 (PIN)",
                 type="password",
                 placeholder="請輸入密碼 (預設 8888)",
-                help="預設密碼為 8888；若持有最高指揮官專屬金鑰 (如 IvanCmdr#8899 或 7777) 可在此輸入登入"
+                help="一般學員請輸入訪客密碼 8888；授權用戶請輸入專屬存取金鑰。"
             )
             remember_me = st.checkbox("保持登入狀態 (休眠喚醒或按 r 刷新不跳出)", value=True)
             submitted = st.form_submit_button("🔐 解鎖進入系統", use_container_width=True)
@@ -659,7 +659,8 @@ def check_password():
                         st.rerun()
                     else:
                         st.error("❌ 密碼錯誤，請重新輸入！(預設密碼為 8888)")
-        st.markdown("<div style='text-align:center; color:#5A5E78; font-size:0.78rem; margin-top:12px;'>🛡️ 端對端加密傳輸 · 支援預設密碼 (8888)、指揮官與 VIP 統一驗證</div>", unsafe_allow_html=True)
+        st.markdown("<div style='text-align:center; color:#5A5E78; font-size:0.78rem; margin-top:12px;'>🛡️ 端對端加密傳輸 · 支援預設密碼 (8888) 與授權金鑰統一驗證</div>", unsafe_allow_html=True)
+        st.markdown("<div style='text-align:center; color:#7A7F9A; font-size:0.75rem; margin-top:8px; line-height:1.5;'>⚖️ 免責聲明：本系統僅供《技術分析全攻略》課程學習與歷史數據回測研究使用，不構成任何投資買賣建議，投資請嚴守停損紀律並盈虧自負。</div>", unsafe_allow_html=True)
 
     return False
 
@@ -6151,7 +6152,7 @@ elif "日誌" in menu or "戰績復盤" in menu:
                 admin_pin_input = st.text_input(
                     "最高指揮官安全金鑰 (PIN)",
                     type="password",
-                    placeholder="請輸入指揮官金鑰 (預設 7777)",
+                    placeholder="請輸入指揮官專屬安全金鑰",
                     help="輸入指揮官 Master PIN 以解鎖每日推薦戰績日誌"
                 )
                 auth_submitted = st.form_submit_button("🔓 解鎖指揮官實戰日誌", use_container_width=True)
