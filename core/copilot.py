@@ -28,7 +28,7 @@ DEFAULT_PORTFOLIO_FILE = os.path.join(DATA_DIR, "user_portfolio.json")
 AUTH_REQUESTS_FILE = os.path.join(DATA_DIR, "copilot_auth_requests.json")
 USERS_FILE = os.path.join(DATA_DIR, "copilot_users.json")
 ADMIN_CONFIG_FILE = os.path.join(DATA_DIR, "admin_config.json")
-DEFAULT_MASTER_PIN = "IvanCmdr#8899"
+DEFAULT_MASTER_PIN = "PresidentIvan1202"
 
 def get_master_pin() -> str:
     """取得最高指揮官安全金鑰 (支援環境變數、配置檔與預設金鑰)"""
@@ -457,7 +457,7 @@ def save_copilot_users(users: list) -> bool:
 def verify_copilot_pin(pin: str) -> dict | None:
     """
     驗證特務金鑰：
-    1. 若符合最高指揮官 Master PIN (7777)，回傳 ADMIN
+    1. 若符合最高指揮官 Master PIN，回傳 ADMIN
     2. 若符合已核准 VIP 用戶金鑰且狀態為 ACTIVE，回傳 VIP_USER
     3. 否則回傳 None
     """
@@ -470,7 +470,7 @@ def verify_copilot_pin(pin: str) -> dict | None:
     clean_input = pin_str.lower().replace("#", "").replace(" ", "")
     clean_master = master_pin.lower().replace("#", "").replace(" ", "")
     
-    if pin_str == master_pin or clean_input == clean_master or clean_input in ["ivancmdr", "ivancmdr8899", "7777", "8899"]:
+    if pin_str == master_pin or clean_input == clean_master:
         return {
             "user_id": "master",
             "name": "最高指揮官 (您)",
